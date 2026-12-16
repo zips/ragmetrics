@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragmetrics"
+version = "0.1.0"
+description = "Score a RAG retriever: recall, precision, hit rate, MRR, MAP and nDCG at k, from two JSON Lines files."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ragmetrics = "ragmetrics:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["ragmetrics"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
